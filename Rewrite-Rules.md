@@ -33,7 +33,9 @@ The rules below will route a group call to 9990 on time slot 1 to DMR Network 1,
     
 ### PCRewrite
 
-This is almost identical to the TGRewrite except it only operates on private calls. PCRewrite can be used to add a prefix on a private call to a reflector to 'steer' them to a particular network. The prefix will then be removed before being routed to the DMR network. Typically used to remap reflector control calls to a different local range to avoid clashes. This rule only works on DMR frames passing from the RF side to the network.
+This is almost identical to the TGRewrite except it only operates on private calls. PCRewrite can be used to add a prefix on a private call to a reflector to 'steer' them to a particular network. The prefix will then be removed before being routed to the DMR network. The rules apply to DMR frames traversing the gateway in both directions.
+
+Typically used to remap reflector control calls to a different local range to avoid clashes, and for permitting GPS position reports and private calls to a particular network.
 
 ##### Syntax
 
@@ -53,17 +55,6 @@ The rules below will route any private calls on time slot 2 in the range 94000 -
 	# Reflector control command slot 2 84000->4000 to 85000->5000
     PCRewrite=2,84000,2,4000,1001
 
-### TypeRewrite
-
-This is currently unused and may be withdrawn in its current form. It maps a single private call destination ID to a TG. 
-
-### Synatx
-
-TypeRewrite==fromSlot,fromId,toSlot,toId
-
-### Example
-Currently not included in the default .ini file, it may be reworked to allow the BrandMeister echo command to be used as a talk group rather than a private call.
-
 ### SrcRewrite
 
 SrcRewrite will rewrite the source/from Talk Group ID to another ID.
@@ -79,3 +70,24 @@ The rule below will rewrite calls from 4000-5000 on DMR Network 1, to talk group
     
     # Reflector status returns
     SrcRewrite=2,4000,2,9,1001
+
+
+### TypeRewrite
+
+TypeRewrite maps a group call to a private call. This rule only works on DMR frames passing from the RF side to the network side.
+
+#### Syntax
+
+    TypeRewrite==fromSlot,fromId,toSlot,toId
+
+#### Example
+
+The rules below translate a group call to 9990 on slot 1, to a private call on DMR Network 1. The SrcRewrite rule then allows the reply to traverse the gateway.
+
+This could be used for converting Brandmeister's private call echo service to a group call method like DMR+, to make the usage more uniform across the networks.
+
+	[DMR Network 1]
+
+    # Echo on RF slot 1 TG9990 to network slot 1 9990
+    TypeRewrite=1,9990,1,9990
+    SrcRewrite=1,9990,1,9990,1
