@@ -10,6 +10,10 @@ Remember, the DVMega only supports semi-duplex on time slot 2, so you will have 
 
 ![Diagram](http://i.imgur.com/XWj0V6c.png)
 
+<p align="center">
+<a href="http://i.imgur.com/XWj0V6c.png" target="_blank">Expand Image</a>
+</p>
+
 Below are the example configurations for MMDVMHost and DMRGateway running on the same device. You will need to fill in some of configuration items prior to running either program.
 
 [Example MMDVM.ini](https://gist.github.com/marrold/85c09fd7183e8153b0bea194ede7d5fa)
