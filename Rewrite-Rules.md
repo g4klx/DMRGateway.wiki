@@ -91,3 +91,37 @@ This could be used for converting Brandmeister's private call echo service to a 
     # Echo on RF slot 1 TG9990 to network slot 1 9990
     TypeRewrite=1,9990,1,9990
     SrcRewrite=1,9990,1,9990,1
+
+### PassAllTG
+
+Passes all talk groups without specific rules. Only works on DMR frames passing from the network side to the RF side **(awaiting confirmation)**
+
+#### Syntax
+
+PassAllTG=Slot
+
+#### Example
+
+The rules below allow group calls to traverse from DMR network 2 to either time slot on the RF side.
+
+    [DMR Network 2]
+    # Pass all of the other talk group traffic on slot 1 and slot 2
+    PassAllTG=1
+    PassAllTG=2
+
+### PassAllPC
+
+Passes all private calls without specific rules. Only works on DMR frames passing from the network side to the RF side **(awaiting confirmation)**
+
+#### Syntax
+
+PassAllPC=Slot
+
+#### Example
+
+The rules below allow private calls to traverse from DMR network 2 to either time slot on the RF side.
+
+    [DMR Network 2]
+    # Pass all of the other private traffic on slot 1 and slot 2
+    PassAllPC=1
+    PassAllPC=2
