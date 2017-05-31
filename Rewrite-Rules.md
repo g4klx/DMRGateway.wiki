@@ -94,7 +94,7 @@ This could be used for converting Brandmeister's private call echo service to a 
 
 ### PassAllTG
 
-Passes all talk groups without specific rules. Only works on DMR frames passing from the network side to the RF side **(awaiting confirmation)**
+Passes all talk groups without specific matching rules, and can only be used on a single DMR network. The rules apply to DMR frames traversing the gateway in both directions. 
 
 #### Syntax
 
@@ -111,7 +111,7 @@ The rules below allow group calls to traverse from DMR network 2 to either time 
 
 ### PassAllPC
 
-Passes all private calls without specific rules. Only works on DMR frames passing from the network side to the RF side **(awaiting confirmation)**
+Passes all private calls without specific rules, and can only be used on a single DMR network. The rules apply to DMR frames traversing the gateway in both directions.
 
 #### Syntax
 
@@ -119,7 +119,7 @@ PassAllPC=Slot
 
 #### Example
 
-The rules below allow private calls to traverse from DMR network 2 to either time slot on the RF side.
+The rules below allow private calls to traverse from DMR network 2 to either time slot on the RF side. 
 
     [DMR Network 2]
     # Pass all of the other private traffic on slot 1 and slot 2
