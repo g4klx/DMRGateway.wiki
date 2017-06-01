@@ -4,7 +4,7 @@ Below is a list of example scenarios and their configurations. Hopefully this wi
 
 It's possible to use DMRGateway in conjunction with a DVMega and MMDVMHost based hotspot, to allow simultaneous access to multiple networks.
 
-The MMDVMHost and DMRGateway processes can be running on the same device, however its not mandatory. For reference, a Raspberry Pi 3 runs both processes locally without any performance issues.
+The MMDVMHost and DMRGateway processes can be running on the same device, however its not mandatory. For reference, a Raspberry Pi model B runs both processes locally without any performance issues.
 
 Remember, the DVMega only supports semi-duplex on time slot 2, so you will have to edit the default configurations accordingly.
 
