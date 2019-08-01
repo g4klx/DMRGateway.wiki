@@ -24,7 +24,7 @@ The rules below will route a group call to 9990 on time slot 1 to DMR Network 1,
     [DMR Network 1]
 
     # Echo on slot 1 TG9990
-    TGRewrite=1,9990,2,9990,1
+    TGRewrite=2,9990,1,9990,1
     
     [DMR Network 2]
     
